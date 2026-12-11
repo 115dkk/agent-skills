@@ -35,11 +35,11 @@ Do not write any code in this phase.
    A tech-debt finding marked `OPEN` was carried over from an
    earlier audit: check whether an earlier PR left it unresolved
    and why before planning it again.
-   Open questions are not findings, with one exception: when the
-   tech-debt audit asks which of two conflicting agent instructions
-   (`CLAUDE.md`, `AGENTS.md` and the like) stands, put that question
-   to the user in step 5. The answer makes it a Category C item; in
-   an unattended run it stays open.
+   A finding that two agent instructions (`CLAUDE.md`, `AGENTS.md`
+   and the like) contradict each other is Category C, but which one
+   stands is the user's call: ask in step 5. Without an answer (an
+   unattended run, or the user leaves it open) it is Not Resolved,
+   with "requires human decision" as the reason.
 
 3. Classify each finding into exactly one category. See
    [classification-guide.md](references/classification-guide.md)
