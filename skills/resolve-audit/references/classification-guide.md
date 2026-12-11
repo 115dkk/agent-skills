@@ -77,7 +77,13 @@ No runtime behavior change. Compiler or linter is the gate.
 - Package version bumps (minor/patch, no API changes)
 - CI workflow modifications
 - `.gitignore` / `.editorconfig` changes
-- Documentation fixes (README, comments, docstrings)
+- Documentation fixes (README, `docs/`, comments, docstrings),
+  including deleting narration comments and correcting stale ones
+- Agent instruction fixes (`CLAUDE.md`, `AGENTS.md` and the like):
+  a path or command that does not exist, session-only wording
+  restated as a standing rule. A contradiction between two
+  instructions is fixed only after the user has said which one
+  stands.
 - A reason written at a site, for a tech-debt finding that found a
   deliberate oddity with no written reason (the comment cites
   `audit #<ISSUE> <ID>`)
