@@ -35,6 +35,11 @@ Do not write any code in this phase.
    A tech-debt finding marked `OPEN` was carried over from an
    earlier audit: check whether an earlier PR left it unresolved
    and why before planning it again.
+   Open questions are not findings, with one exception: when the
+   tech-debt audit asks which of two conflicting agent instructions
+   (`CLAUDE.md`, `AGENTS.md` and the like) stands, put that question
+   to the user in step 5. The answer makes it a Category C item; in
+   an unattended run it stays open.
 
 3. Classify each finding into exactly one category. See
    [classification-guide.md](references/classification-guide.md)
@@ -154,6 +159,15 @@ nowhere) is Category C: write the comment at that line, say why the
 code is right, and cite `audit #<ISSUE> {Audit ID}`. Once it is
 written, later audits stop questioning that code.
 
+A narration-comment finding deletes the narration; if a reason is
+buried in it, rewrite the comment to keep only the reason. A
+stale-comment finding corrects or deletes the comment. An
+agent-instruction finding fixes the instruction itself: correct a
+path or command that does not exist, and restate session-only
+wording as a standing rule without changing what it asks. For these,
+the gate is re-reading the result against the repository, plus the
+linter when comments in code changed.
+
 If there are zero Category C findings, skip to Phase 4.
 
 ## Phase 4: Final Verification and PR
@@ -221,6 +235,12 @@ If there are zero Category C findings, skip to Phase 4.
   excludes (for example `.ipynb` notebooks kept as legacy artifacts)
   are not touched here either.
 - **Documentation-only findings are always Category C.**
+- **Comments say why; commits say what changed.** A comment written
+  here explains why the code is as it is. What changed, and which
+  finding asked for it, goes in the commit message. A comment that
+  cites a finding uses the report's ID (`audit #<ISSUE> TD-07`),
+  never this run's item number (`A-3`, `B-7`), which no later reader
+  can look up.
 - **Wait for user confirmation after Phase 0.** The classification
   table is the contract for all subsequent work.
 
