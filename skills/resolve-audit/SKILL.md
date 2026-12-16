@@ -52,7 +52,8 @@ Do not write any code in this phase.
 
    **Category B — Pure Refactor**: god file splits, circular dep
    removal, dead code deletion, module relocation, duplication
-   consolidation. External behavior must not change. Existing test
+   consolidation, collapsing redundant branches or indirection,
+   idiom updates. External behavior must not change. Existing test
    suite is the gate. New tests are forbidden.
 
    **Category C — Config/Type/Dependency**: lint rules, type
