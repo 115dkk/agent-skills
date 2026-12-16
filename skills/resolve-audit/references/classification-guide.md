@@ -45,6 +45,14 @@ Existing test suite is the only gate. No new tests.
 - Rename internal variables/functions (not in public API)
 - Extract private helper from long function
 - Reorder code for readability
+- Collapsing branches that end in the same result into one path
+- Stating a repeated fallback once (one helper or language construct
+  in place of the copied try, catch, log and default)
+- Removing an indirection with one implementation (a factory,
+  interface or forwarding wrapper) that no public interface exposes
+- Replacing an old idiom with the declared language level's
+  equivalent when behavior is identical (`NULL` → `nullptr`,
+  `typedef` → `using`, `typing.List` → `list`)
 
 ### Borderline → Usually B, verify carefully
 
@@ -54,6 +62,13 @@ Existing test suite is the only gate. No new tests.
   modification, A if tests need updating
 - Performance optimization: B if output is identical, A if it
   changes error behavior under load
+- Merging error-handling branches: B if every caller receives the
+  same error as before, A if the error's type, code or message
+  changes (callers may parse it)
+- Idiom updates that touch ownership, lifetime or exception paths
+  (an owning raw pointer → `std::unique_ptr`): B when the change
+  stays inside one implementation and the tests pass unchanged, A
+  when a public header or signature changes
 
 ### When B becomes A during execution
 
