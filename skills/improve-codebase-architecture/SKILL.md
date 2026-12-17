@@ -69,7 +69,7 @@ For repeated handling and repeated files, the after state must not bring the exc
 
 ### 2. Present candidates as a report
 
-When running in CI or other non-interactive automation (`CI=true`, `GITHUB_ACTIONS=true`, or the prompt explicitly asks for a CI artifact), write a persistent Markdown report to `ARCHITECTURE_AUDIT.md` in the repo root. This file is consumed by the biweekly audit workflow, so do not leave the architecture analysis only in `/tmp` or only in an opened browser. Print the report path and enough summary to stdout for the run log.
+When running in CI or other non-interactive automation (`CI=true`, `GITHUB_ACTIONS=true`, or the prompt explicitly asks for a CI artifact), write a persistent Markdown report to `ARCHITECTURE_AUDIT.md` in the repo root. This file is consumed by the biweekly audit workflow, so do not leave the architecture analysis only in `/tmp` or only in an opened browser. Number the candidates `C1`, `C2`, … in the order they appear, and keep the **Fine as is** section: the tech-debt audit and `resolve-audit` cite candidates by that number, and the tech-debt audit leaves the modules Fine as is names alone. Print the report path and enough summary to stdout for the run log.
 
 For interactive use, pick the delivery by what the session has:
 

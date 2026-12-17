@@ -49,7 +49,7 @@ Whether an install picks up a new version by itself depends on how the marketpla
 Changes from upstream:
 
 - **YAGNI scoping, taken from upstream later.** The review's Explore step first decides where to look: the direction the user named, or else the hot spots in recent `git log`. This is upstream's [`45afd80`](https://github.com/mattpocock/skills/commit/45afd80) (2026-07-13), merged into this older layout.
-- **CI output.** Under `CI=true`, `GITHUB_ACTIONS=true`, or when asked for a CI artifact, the report is written to `ARCHITECTURE_AUDIT.md` in the repo root for a scheduled audit workflow to consume.
+- **CI output.** Under `CI=true`, `GITHUB_ACTIONS=true`, or when asked for a CI artifact, the report is written to `ARCHITECTURE_AUDIT.md` in the repo root for a scheduled audit workflow to consume, with the candidates numbered `C1`, `C2`, … so the tech-debt audit and `resolve-audit` can cite them, and with its Fine as is section kept.
 - **Artifact delivery.** In an interactive session that can publish an Artifact page, the report is published there by default, so it can be read on a phone. The HTML guide covers the page contract that brings: no document shell, pinned script versions, Mermaid rendered natively, light and dark tokens, before/after stacked at phone width.
 - **React for hand-built diagrams.** Repeated diagram primitives may be React components (React 18 UMD plus `htm`, no build step).
 - **Pinned CDN versions** in the local-file scaffold too (`cdn.tailwindcss.com/3.4.17`, `mermaid@11.4.1`).
