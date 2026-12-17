@@ -18,7 +18,7 @@ Delivery (Artifact page or local file), the diagram primitives, style and tone a
 Read whatever exists: the user's brief, a product doc, `CONTEXT.md`, ADRs, a scaffold's config. Then pin down, in the user's words where possible:
 
 - **What the system must do**: three to six capabilities, each one sentence.
-- **Constraints**: platforms, deployment, data volume, latency, offline use, security and privacy, licences, team skills, budget. Constraints decide most of the design, so ask about any that would change it and that you cannot infer.
+- **Constraints**: platforms, deployment, data volume, latency, offline use, security and privacy, licences, team skills, budget, and the language level and oldest compiler or runtime the code must build on (that decides what the interfaces may use, and later tech-debt audits measure the code against it). Constraints decide most of the design, so ask about any that would change it and that you cannot infer.
 - **The domain language**: the nouns the user uses. Start `CONTEXT.md` with them (see [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md)); module names come from it.
 
 ### 2. Find the hard parts
@@ -51,7 +51,7 @@ The centrepiece of the top half. One flow graph (see "Diagrams show flow" in [HT
 
 - **Module** — name from `CONTEXT.md`.
 - **Interface** — one line: what a caller can ask of it.
-- **Hides** — what the implementation absorbs so callers do not have to know.
+- **Hides** — what the implementation absorbs so callers do not have to know, including the failures, fallbacks and defaults every caller would otherwise handle on its own.
 - **Dependency category** — badge.
 
 ### Hard parts

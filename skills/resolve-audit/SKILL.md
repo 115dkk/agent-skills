@@ -35,6 +35,12 @@ Do not write any code in this phase.
    A tech-debt finding marked `OPEN` was carried over from an
    earlier audit: check whether an earlier PR left it unresolved
    and why before planning it again.
+   An architecture candidate and a tech-debt finding can cover the
+   same call sites (the finding cites the candidate, or the
+   candidate's Files list the finding's sites). Plan the candidate;
+   once its item lands, check the finding again. If nothing is left
+   to fix, it gets no commit of its own: record it under that item
+   ("A-2: ... (also resolves TD-12)") rather than skipping it.
    A finding that two agent instructions (`CLAUDE.md`, `AGENTS.md`
    and the like) contradict each other is Category C, but which one
    stands is the user's call: ask in step 5. Without an answer (an
