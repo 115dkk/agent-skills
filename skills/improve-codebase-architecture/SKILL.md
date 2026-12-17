@@ -59,9 +59,13 @@ Then use the Agent tool with `subagent_type=Explore` to walk the codebase. Don't
 - Where are modules **shallow** — interface nearly as complex as the implementation?
 - Where have pure functions been extracted just for testability, but the real bugs hide in how they're called (no **locality**)?
 - Where do tightly-coupled modules leak across their seams?
+- Where does every caller of one module repeat the same handling around it: the same fallback, error translation, edge-case checks, setup and teardown? The module's error modes, ordering or defaults are leaking into its callers, which makes it **shallow**. Pulling that handling behind its interface is a deepening. A shared helper that every caller still has to call is not one; it stays the tech-debt audit's fix within one module. When `TECH_DEBT_AUDIT.md` is in the repo root (the previous tech-debt audit), its Fallback ceremony and Over-split findings list such call sites.
+- Where does adding one thing (a field, a case, an endpoint) mean adding the same set of files in the same shape every time? `git log --stat` over the hot spots shows it: feature commits that each touch the same run of modules, most of which only forward the new thing.
 - Which parts of the codebase are untested, or hard to test through their current interface?
 
 Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
+
+For repeated handling and repeated files, the after state must not bring the excess back in another shape: no port with one adapter, and no generic engine or code generator standing in for the flow. The card's **Files** lists the call sites or the run of modules, its **Problem** says what each caller or each feature repeats, and its **Solution** names what still differs per caller or per feature.
 
 ### 2. Present candidates as a report
 
