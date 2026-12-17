@@ -75,4 +75,4 @@ TestPlugin modes, chosen by the module's file name
                              (audit #348 TD-48)
 ```
 
-Each mode is the reproduction for one defence in production code. The defence's comment names the violator and this mode, so the next reader, and the next audit, can see the defence is earned.
+Each mode is the reproduction for one defence in production code. The defence's comment names the violator and this mode, so the next reader, and the next audit, can see the defence is earned. The deletion test does not thin these modes: a mode stays while a defence cites it or its source is recorded.

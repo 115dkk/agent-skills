@@ -15,8 +15,9 @@ These words mean what they mean in improve-codebase-architecture. When both skil
 
 - **Interface**: everything a caller must know to use a module correctly: types, invariants, ordering, error modes, configuration. Not just the signature.
 - **Seam**: where an interface lives; a place where behaviour can be observed or altered without editing in that place.
-- **Adapter**: a concrete thing that satisfies an interface at a seam. A production adapter and a test adapter together make a seam real.
+- **Adapter**: a concrete thing that satisfies an interface at a seam. A production adapter and a test adapter together make a seam real where the tests cannot run the dependency in process (a remote service, a third-party system, code you don't control). A test double for one of your own in-process modules does not: it is the implementation-coupled anti-pattern below, and that module is tested through its real code.
 - **Deep module**: a lot of behaviour behind a small interface. The interface is the test surface.
+- **Deletion test**: imagine deleting a module; if its complexity vanishes instead of moving to its callers, it was a pass-through. In a test-first loop the same check runs for real, on two sizes of thing. Delete a branch and run the tests: if none fails, nothing defends the branch and it goes. Break the behaviour an old test asserts and run the other tests: if one of them fails, the old test is redundant.
 
 ## What a good test is
 
@@ -43,7 +44,7 @@ Prefer a seam the code already exposes. When the right seam doesn't exist yet, t
 
 Where the code meets something you don't control (a plugin, a driver, an SDK, a remote service), the test adapter at that seam must be able to misbehave the way real counterparts have been seen to misbehave, not only the way the contract says they behave. Give each observed misbehaviour its own named mode and record which issue or audit finding it came from (see [mocking.md](mocking.md)).
 
-When the fix for such a violation is a defence in production code, its comment names the violator and the test that reproduces it. That pair is the evidence a later audit cites instead of flagging the defence as paranoid.
+When the fix for such a violation is a defence in production code, put it once where the foreign code enters, not at each call site, and give it a comment that names the violator and the test that reproduces it. That pair is the evidence a later audit cites instead of flagging the defence as paranoid.
 
 ## Anti-patterns
 
@@ -54,10 +55,11 @@ When the fix for such a violation is a defence in production code, its comment n
 
 ## Rules of the loop
 
-- **Red before green.** Write the failing test first and watch it fail for the reason you expect, then write only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **Red before green.** Write the failing test first and watch it fail for the reason you expect, then write only enough code to pass it. Don't anticipate future tests or add speculative features. If the test passes before you change anything, add no code: break the behaviour it asserts and run it again. If it fails now, it pins behaviour that already exists; keep it only when no other test catches that break. If it still passes, it asserts nothing, so rewrite it.
+- **Widen before you branch.** "Only enough code" means the smallest change to the rule, not the smallest diff. When a new test asks for a result the existing code would give by the same rule, widen that path (the condition, the loop, the formula) instead of adding a branch beside it; a branch for a result the same rule gives is a second copy of the rule. Branch only where the result differs, so every branch has a test that fails when the branch is deleted.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** Structural cleanup happens later and on a schedule: improve-codebase-architecture's review and tech-debt-audit find it, and resolve-audit's refactor pass carries it out under the existing tests. Within a cycle, tidy only the lines the cycle just wrote (names, leftovers) before committing. When a caller's procedure has a refactor step, as resolve-audit's behaviour-change category does, that is its scope.
-- **Deepening test-first.** When the change is to make a module deeper, write the tests at the deepened module's interface first (red), move the behaviour behind it until they pass (green), then delete the old tests on the shallow modules that the new ones now cover. Replace them; don't layer new tests on top.
+- **Refactoring is not part of the loop.** Structural cleanup happens later and on a schedule: improve-codebase-architecture's review and tech-debt-audit find it, and resolve-audit's refactor pass carries it out under the existing tests. Within a cycle, tidy only the lines the cycle just wrote (names, leftovers) before committing, and run the deletion test on each branch the cycle added: a branch no test fails without goes. When a caller's procedure has a refactor step, as resolve-audit's behaviour-change category does, that is its scope.
+- **Deepening test-first.** When the change is to make a module deeper, write the tests at the deepened module's interface first (red), move the behaviour behind it until they pass (green), then delete the old tests on the shallow modules that the new ones now cover. An old test is covered when breaking the behaviour it asserts makes a test at the new interface fail; if a caller can observe that behaviour and nothing fails, write that test at the new interface before deleting the old one. Tests that pin different results (errors a caller must tell apart) never cover each other. Replace them; don't layer new tests on top.
 
 ## Stack notes
 
