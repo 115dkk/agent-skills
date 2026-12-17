@@ -98,10 +98,13 @@ For EACH Category A finding, in order:
 3. **Red**: Write a failing test at the agreed seam that captures
    the missing or incorrect behavior. Run the test. Confirm it
    fails, and fails for the reason the finding describes.
-4. **Green**: Write the minimum code to make the test pass.
-   Run the test. Confirm it passes.
+4. **Green**: Write the minimum code to make the test pass,
+   widening an existing path rather than adding a branch beside it
+   when the result follows the same rule. Run the test. Confirm it
+   passes.
 5. **Tidy**: Clean up only the lines this cycle wrote (names,
-   leftovers) while keeping the test green. Structural cleanup
+   leftovers) while keeping the test green, and delete any branch
+   it added that no test fails without. Structural cleanup
    elsewhere is a Category B item or the next audit's business.
 6. Run the full test suite to verify no regressions.
 7. Commit: `fix(audit): A-{n} {concise description} (#<ISSUE> {Audit ID})`
@@ -111,8 +114,9 @@ Two kinds of Category A item have their own shape:
 
 - **Deepening a module** (an architecture candidate): write the tests
   at the deepened module's interface first, move the behaviour behind
-  it until they pass, then delete the old tests on the shallow modules
-  that the new ones cover. Deleting those tests is part of the item.
+  it until they pass, then delete each old test on the shallow
+  modules once breaking the behaviour it asserts makes a test at the
+  new interface fail. Deleting those tests is part of the item.
 - **A defence against code the project does not control** (a plugin,
   a driver, an SDK that breaks its contract): first add a mode to the
   project's test adapter that reproduces the violation, as
